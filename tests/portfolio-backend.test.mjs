@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { validDraft, publicProject } from '../lib/backend.mjs';
 import admin from '../api/admin/[...path].mjs';
 import images from '../api/images/[id].mjs';
+import publicList from '../api/projects/index.mjs';
+import publicDetail from '../api/projects/[id].mjs';
 
 const id = '00000000-0000-4000-8000-000000000001';
 const draft = { title: 'Projeto', summary: 'Resumo', description: 'Descrição', images: [{ id, alt: 'Fachada' }] };
@@ -40,6 +42,29 @@ test('imagem privada não é devolvida a visitante sem sessão', async () => {
       ? Response.json([{ id, project_id: 'projeto', storage_path: 'projeto/image.webp', content_type: 'image/webp' }])
       : Response.json([{ published: null }]);
     const response = await images.fetch(new Request(`https://portfolio.example/api/images/${id}`));
+    assert.equal(response.status, 404);
+  } finally { globalThis.fetch = oldFetch; }
+});
+
+test('lista pública consulta apenas versões publicadas e limita a quatro', async () => {
+  const oldFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async url => {
+      assert.match(String(url), /published=not\.is\.null/);
+      assert.match(String(url), /limit=4/);
+      return Response.json([{ id: 'um', published: draft }]);
+    };
+    const response = await publicList.fetch(new Request('https://portfolio.example/api/projects'));
+    assert.equal(response.status, 200);
+    assert.equal((await response.json())[0].title, 'Projeto');
+  } finally { globalThis.fetch = oldFetch; }
+});
+
+test('detalhe de projeto privado ou inexistente responde 404', async () => {
+  const oldFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async url => { assert.match(String(url), /published=not\.is\.null/); return Response.json([]); };
+    const response = await publicDetail.fetch(new Request('https://portfolio.example/api/projects/privado'));
     assert.equal(response.status, 404);
   } finally { globalThis.fetch = oldFetch; }
 });

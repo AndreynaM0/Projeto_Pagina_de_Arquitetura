@@ -10,15 +10,15 @@ function render(search) {
     getElementById(id) { assert.equal(id, 'project-content'); return content; },
     createElement(tag) { return { tag, children: [], append(...nodes) { this.children.push(...nodes); } }; }
   };
-  const context = vm.createContext({ document, window: { location: { search } }, URLSearchParams });
+  const context = vm.createContext({ document, window: { location: { search, protocol: 'file:' } }, URLSearchParams });
   vm.runInContext(fs.readFileSync('js/products.js', 'utf8') + '\n' + fs.readFileSync('js/project.js', 'utf8'), context);
   return { content, document };
 }
 
 test('cada projeto abre os próprios detalhes e imagens', () => {
   for (const [id, title, imagePath] of [
-    ['fachada-residencial', 'Fachada residencial', 'assets/images/projeto-fachada.jpg'],
-    ['estudo-residencial', 'Estudo residencial', 'assets/images/projeto-estudo.jpg']
+    ['quarto-infantil', 'Quarto infantil', 'assets/images/portfolio/quarto1.png'],
+    ['pastelaria', 'Pastelaria Karisma', 'assets/images/portfolio/pastelaria1.png']
   ]) {
     const { content, document } = render(`?id=${id}`);
     const [intro, gallery] = content.children;

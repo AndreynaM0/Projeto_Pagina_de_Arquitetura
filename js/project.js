@@ -1,14 +1,14 @@
 const projectContent = document.getElementById('project-content');
 const projectId = new URLSearchParams(window.location.search).get('id');
-const project = projects.find(item => item.id === projectId);
-
-if (!project) {
+function showNotFound() {
   const heading = document.createElement('h1');
   heading.textContent = 'Projeto não encontrado';
   const message = document.createElement('p');
   message.textContent = 'Volte à página inicial para conhecer os projetos disponíveis.';
   projectContent.append(heading, message);
-} else {
+}
+
+function showProject(project) {
   document.title = `${project.title} | Andresa Keily Arquitetura`;
   const intro = document.createElement('div');
   intro.className = 'project-detail__intro';
@@ -39,3 +39,23 @@ if (!project) {
     projectContent.append(note);
   }
 }
+
+async function loadProject() {
+  try {
+    if (!projectId) { showNotFound(); return; }
+    if (window.location.protocol === 'file:') {
+      const local = projects.find(item => item.id === projectId && !item.morePending);
+      if (!local) showNotFound(); else showProject(local);
+      return;
+    }
+    const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}`);
+    if (response.status === 404) { showNotFound(); return; }
+    if (!response.ok) throw new Error('indisponível');
+    showProject(await response.json());
+  } catch {
+    const message = document.createElement('p');
+    message.textContent = 'Não foi possível carregar este projeto. Tente novamente mais tarde.';
+    projectContent.append(message);
+  }
+}
+loadProject();

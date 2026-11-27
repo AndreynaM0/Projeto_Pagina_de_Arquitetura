@@ -1,6 +1,10 @@
 const projectGrid = document.getElementById('project-grid');
+const projectStatus = document.getElementById('project-status');
 
-for (const project of projects) {
+function renderProjects(items) {
+  projectGrid.replaceChildren();
+  projectStatus.textContent = items.length ? '' : 'Ainda não há projetos publicados.';
+for (const project of items) {
   const card = document.createElement('article');
   card.className = 'project-card';
   const link = document.createElement('a');
@@ -21,3 +25,14 @@ for (const project of projects) {
   card.append(link);
   projectGrid.append(card);
 }
+}
+
+async function loadProjects() {
+  try {
+    if (window.location.protocol === 'file:') { renderProjects(projects.filter(project => !project.morePending)); return; }
+    const response = await fetch('/api/projects');
+    if (!response.ok) throw new Error('Não foi possível carregar os projetos.');
+    renderProjects(await response.json());
+  } catch { projectStatus.textContent = 'Não foi possível carregar os projetos. Tente novamente mais tarde.'; }
+}
+loadProjects();
