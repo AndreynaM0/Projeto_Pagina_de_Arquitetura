@@ -1,0 +1,40 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+test('a vitrine apresenta os projetos fornecidos com conteúdo acessível', () => {
+  const grid = { children: [], append(node) { this.children.push(node); } };
+  const document = {
+    getElementById(id) { assert.equal(id, 'project-grid'); return grid; },
+    createElement(tag) { return { tag, children: [], append(...nodes) { this.children.push(...nodes); } }; }
+  };
+  const context = vm.createContext({ document });
+  const data = fs.readFileSync('js/products.js', 'utf8');
+  const render = fs.readFileSync('js/main.js', 'utf8');
+  vm.runInContext(`${data}\n${render}`, context);
+
+  assert.equal(grid.children.length, 6);
+  const expected = ['quarto1.png', 'pastelaria1.png', 'otica1.png', 'escritorio1.jpeg', 'projeto-fachada.jpg', 'projeto-estudo.jpg'];
+  grid.children.forEach((card, index) => {
+    const [link] = card.children;
+    const [image, title, description] = link.children;
+    assert.equal(card.tag, 'article');
+    assert.equal(link.tag, 'a');
+    assert.match(link.href, /^projeto\.html\?id=/);
+    assert.equal(image.tag, 'img');
+    assert.ok(image.src.endsWith(expected[index]));
+    assert.ok(fs.existsSync(image.src));
+    assert.ok(image.alt);
+    assert.ok(title.textContent);
+    assert.ok(description.textContent);
+  });
+});
+
+test('a página encaminha para os canais e informa orçamento individual', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.match(page, /https:\/\/www\.instagram\.com\/andresakeily\.arq\//);
+  assert.equal((page.match(/https:\/\/linktr\.ee\/arq\.andresakeily\?/g) || []).length, 2);
+  assert.match(page, /orçamento é personalizado e individual/);
+  assert.doesNotMatch(page, /R\$/);
+});
