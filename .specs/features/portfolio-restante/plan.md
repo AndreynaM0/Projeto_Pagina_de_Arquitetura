@@ -1,7 +1,7 @@
 # Portfólio — Administração e publicação de projetos
 
 **Approved**: 2026-11-27 - user: "pode seguir"
-**Settled mid-build:** nenhum
+**Settled mid-build:** “Deixar de fora a imagem da copa (recomendado)” do projeto Albuquerque & Barbosa para respeitar o limite de cinco imagens.
 **Review:** pendente
 **Fix pass:** pendente
 

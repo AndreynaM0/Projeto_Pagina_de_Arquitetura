@@ -9,7 +9,7 @@ async function send(action, body) {
   if (!response.ok) throw new Error(data.error || 'Não foi possível concluir a operação.');
   return data;
 }
-function showSession(authorized) { panel.hidden = !authorized; login.hidden = authorized; recovery.hidden = authorized; }
+function showSession(authorized) { panel.hidden = !authorized; login.hidden = authorized; recovery.hidden = authorized; if (authorized) window.dispatchEvent(new Event('portfolio:authorized')); }
 fetch('/api/auth/session').then(response => showSession(response.ok)).catch(() => { message.textContent = 'Não foi possível verificar a sessão.'; });
 login.addEventListener('submit', async event => {
   event.preventDefault(); message.textContent = '';

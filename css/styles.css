@@ -52,8 +52,15 @@ h2 { margin: 1rem 0 0; font-size: clamp(2.5rem, 4.5vw, 4.5rem); line-height: 1.0
 .auth form { display: grid; gap: .75rem; margin-top: 2rem; }
 .auth label { font-weight: 700; }
 .auth input { width: 100%; padding: .8rem; border: 1px solid #786b62; border-radius: .25rem; font: inherit; }
+.auth textarea { width: 100%; padding: .8rem; border: 1px solid #786b62; border-radius: .25rem; font: inherit; resize: vertical; }
 .auth button { cursor: pointer; justify-self: start; }
 .auth [hidden] { display: none; }
+.admin-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.admin-project { border-top: 1px solid #ded7d0; padding-block: 1rem; }
+.admin-project h3 { margin-bottom: .4rem; }
+.admin-project button, .admin-image button { margin: .5rem .75rem 0 0; padding: .5rem; font: inherit; cursor: pointer; }
+.admin-image { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-block: .5rem; }
+.admin-image img { width: 6rem; height: 5rem; object-fit: contain; }
 @media (max-width: 720px) {
   .wrap { width: min(100% - 2.5rem, 82rem); }
   .site-header { min-height: 5.5rem; }
