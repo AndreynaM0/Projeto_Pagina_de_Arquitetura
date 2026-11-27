@@ -44,10 +44,7 @@ const projects = [
       { src: 'assets/images/portfolio/escritorio2.png', alt: 'Recepção do escritório com balcão escuro e painel da marca.' },
       { src: 'assets/images/portfolio/escritorio3.png', alt: 'Sala de reunião do escritório com mesa e cadeiras.' },
       { src: 'assets/images/portfolio/escritorio4.png', alt: 'Sala do escritório com mesa e estante iluminada.' },
-      { src: 'assets/images/portfolio/escritorio5.png', alt: 'Área de espera com painel de madeira e espaço infantil.' },
-      { src: 'assets/images/portfolio/escritorio6.png', alt: 'Copa do escritório com bancada e armários.' }
+      { src: 'assets/images/portfolio/escritorio5.png', alt: 'Área de espera com painel de madeira e espaço infantil.' }
     ]
-  },
-  { id: 'fachada-residencial', title: 'Fachada residencial', description: 'Uma proposta arquitetônica apresentada em vista de fachada.', image: 'assets/images/projeto-fachada.jpg', alt: 'Apresentação de fachada residencial com amostras de materiais.', morePending: true, gallery: [{ src: 'assets/images/projeto-fachada.jpg', alt: 'Apresentação de fachada residencial com amostras de materiais.' }] },
-  { id: 'estudo-residencial', title: 'Estudo residencial', description: 'Uma apresentação de planta e fachada para um projeto residencial.', image: 'assets/images/projeto-estudo.jpg', alt: 'Planta e imagem de fachada residencial com garagem.', morePending: true, gallery: [{ src: 'assets/images/projeto-estudo.jpg', alt: 'Planta e imagem de fachada residencial com garagem.' }] }
+  }
 ];

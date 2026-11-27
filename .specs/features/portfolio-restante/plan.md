@@ -2,8 +2,8 @@
 
 **Approved**: 2026-11-27 - user: "pode seguir"
 **Settled mid-build:** “Deixar de fora a imagem da copa (recomendado)” do projeto Albuquerque & Barbosa para respeitar o limite de cinco imagens.
-**Review:** pendente
-**Fix pass:** pendente
+**Review:** não aprovada; falhas e testes pendentes estão registrados em `review.md`.
+**Fix pass:** implementação administrativa suspensa a pedido da usuária; a visualização pública foi restaurada usando dados locais. As falhas da revisão permanecem em aberto.
 
 ## Problem
 

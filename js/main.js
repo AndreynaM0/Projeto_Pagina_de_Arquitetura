@@ -27,12 +27,4 @@ for (const project of items) {
 }
 }
 
-async function loadProjects() {
-  try {
-    if (window.location.protocol === 'file:') { renderProjects(projects.filter(project => !project.morePending)); return; }
-    const response = await fetch('/api/projects');
-    if (!response.ok) throw new Error('Não foi possível carregar os projetos.');
-    renderProjects(await response.json());
-  } catch { projectStatus.textContent = 'Não foi possível carregar os projetos. Tente novamente mais tarde.'; }
-}
-loadProjects();
+renderProjects(projects.filter(project => !project.morePending));

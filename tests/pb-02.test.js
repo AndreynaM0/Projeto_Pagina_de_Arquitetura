@@ -39,3 +39,16 @@ test('a página encaminha para os canais e informa orçamento individual', () =>
   assert.match(page, /orçamento é personalizado e individual/);
   assert.doesNotMatch(page, /R\$/);
 });
+
+test('a vitrine abre pelo servidor local sem depender de uma API configurada', () => {
+  const grid = { children: [], append(node) { this.children.push(node); }, replaceChildren() { this.children = []; } };
+  const status = { textContent: '' };
+  const document = {
+    getElementById(id) { return id === 'project-grid' ? grid : status; },
+    createElement(tag) { return { tag, children: [], append(...nodes) { this.children.push(...nodes); } }; }
+  };
+  const context = vm.createContext({ document, window: { location: { protocol: 'http:' } }, fetch() { throw new Error('Não deve depender da API'); } });
+  vm.runInContext(fs.readFileSync('js/products.js', 'utf8') + '\n' + fs.readFileSync('js/main.js', 'utf8'), context);
+  assert.equal(grid.children.length, 4);
+  assert.equal(status.textContent, '');
+});

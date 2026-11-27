@@ -3,14 +3,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-function render(search) {
+function render(search, protocol = 'file:') {
   const content = { children: [], append(...nodes) { this.children.push(...nodes); } };
   const document = {
     title: '',
     getElementById(id) { assert.equal(id, 'project-content'); return content; },
     createElement(tag) { return { tag, children: [], append(...nodes) { this.children.push(...nodes); } }; }
   };
-  const context = vm.createContext({ document, window: { location: { search, protocol: 'file:' } }, URLSearchParams });
+  const context = vm.createContext({ document, window: { location: { search, protocol } }, URLSearchParams });
   vm.runInContext(fs.readFileSync('js/products.js', 'utf8') + '\n' + fs.readFileSync('js/project.js', 'utf8'), context);
   return { content, document };
 }
@@ -36,12 +36,18 @@ test('um projeto inexistente apresenta uma mensagem de retorno', () => {
   assert.match(content.children[1].textContent, /Volte à página inicial/);
 });
 
+test('detalhes funcionam em servidor local sem API configurada', () => {
+  const { content } = render('?id=quarto-infantil', 'http:');
+  assert.equal(content.children[0].children[1].textContent, 'Quarto infantil');
+  assert.equal(content.children[1].children.length, 3);
+});
+
 test('os projetos recebidos exibem a descrição e todas as imagens correspondentes', () => {
   for (const [id, title, count, text] of [
     ['quarto-infantil', 'Quarto infantil', 3, 'mundo de sonhos'],
     ['pastelaria', 'Pastelaria Karisma', 3, 'pedras naturais'],
     ['charles-otica', 'Charles Ótica', 4, 'experiência do cliente'],
-    ['escritorio-advocacia', 'Albuquerque & Barbosa', 6, 'funcionalidade']
+    ['escritorio-advocacia', 'Albuquerque & Barbosa', 5, 'funcionalidade']
   ]) {
     const { content } = render(`?id=${id}`);
     const [intro, gallery] = content.children;

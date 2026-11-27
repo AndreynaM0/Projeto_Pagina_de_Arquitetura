@@ -40,22 +40,5 @@ function showProject(project) {
   }
 }
 
-async function loadProject() {
-  try {
-    if (!projectId) { showNotFound(); return; }
-    if (window.location.protocol === 'file:') {
-      const local = projects.find(item => item.id === projectId && !item.morePending);
-      if (!local) showNotFound(); else showProject(local);
-      return;
-    }
-    const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}`);
-    if (response.status === 404) { showNotFound(); return; }
-    if (!response.ok) throw new Error('indisponível');
-    showProject(await response.json());
-  } catch {
-    const message = document.createElement('p');
-    message.textContent = 'Não foi possível carregar este projeto. Tente novamente mais tarde.';
-    projectContent.append(message);
-  }
-}
-loadProject();
+const project = projects.find(item => item.id === projectId && !item.morePending);
+if (!project) showNotFound(); else showProject(project);
