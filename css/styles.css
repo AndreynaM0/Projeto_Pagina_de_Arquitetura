@@ -38,7 +38,7 @@ h2 { margin: 1rem 0 0; font-size: clamp(2.5rem, 4.5vw, 4.5rem); line-height: 1.0
 .back-link { display: inline-block; font-size: .9rem; text-underline-offset: .3rem; }
 .project-detail__intro { margin: clamp(3rem, 6vw, 6rem) 0 3rem; }
 .project-detail__intro h1 { max-width: 16ch; }
-.project-detail__description, .project-detail__note { max-width: 42rem; color: #62534b; font-size: 1.05rem; line-height: 1.75; }
+.project-detail__description { max-width: 42rem; color: #62534b; font-size: 1.05rem; line-height: 1.75; }
 .project-detail__description { white-space: pre-line; }
 .project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .project-gallery img { display: block; width: 100%; height: auto; max-height: 38rem; object-fit: contain; border-radius: .5rem; }
@@ -46,21 +46,6 @@ h2 { margin: 1rem 0 0; font-size: clamp(2.5rem, 4.5vw, 4.5rem); line-height: 1.0
 .contact { display: grid; grid-template-columns: 1fr .75fr; gap: 3rem; padding-block: clamp(4rem, 8vw, 7rem); align-items: end; }
 .contact p { margin-top: 0; }
 .text-link { display: inline-block; margin-top: .5rem; font-weight: 700; text-underline-offset: .4rem; }
-.auth { max-width: 42rem; padding-block: 3rem 6rem; }
-.auth h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
-.auth h2 { font-size: 2rem; }
-.auth form { display: grid; gap: .75rem; margin-top: 2rem; }
-.auth label { font-weight: 700; }
-.auth input { width: 100%; padding: .8rem; border: 1px solid #786b62; border-radius: .25rem; font: inherit; }
-.auth textarea { width: 100%; padding: .8rem; border: 1px solid #786b62; border-radius: .25rem; font: inherit; resize: vertical; }
-.auth button { cursor: pointer; justify-self: start; }
-.auth [hidden] { display: none; }
-.admin-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.admin-project { border-top: 1px solid #ded7d0; padding-block: 1rem; }
-.admin-project h3 { margin-bottom: .4rem; }
-.admin-project button, .admin-image button { margin: .5rem .75rem 0 0; padding: .5rem; font: inherit; cursor: pointer; }
-.admin-image { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-block: .5rem; }
-.admin-image img { width: 6rem; height: 5rem; object-fit: contain; }
 @media (max-width: 720px) {
   .wrap { width: min(100% - 2.5rem, 82rem); }
   .site-header { min-height: 5.5rem; }

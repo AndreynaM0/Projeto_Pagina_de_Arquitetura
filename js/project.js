@@ -32,13 +32,7 @@ function showProject(project) {
     gallery.append(image);
   }
   projectContent.append(intro, gallery);
-  if (project.morePending) {
-    const note = document.createElement('p');
-    note.className = 'project-detail__note';
-    note.textContent = 'Mais imagens e informações sobre este projeto serão adicionadas em breve.';
-    projectContent.append(note);
-  }
 }
 
-const project = projects.find(item => item.id === projectId && !item.morePending);
+const project = projects.find(item => item.id === projectId);
 if (!project) showNotFound(); else showProject(project);

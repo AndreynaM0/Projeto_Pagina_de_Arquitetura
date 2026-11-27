@@ -27,4 +27,4 @@ for (const project of items) {
 }
 }
 
-renderProjects(projects.filter(project => !project.morePending));
+renderProjects(projects);

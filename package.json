@@ -2,11 +2,7 @@
   "name": "portfolio-andresa-keily",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.js tests/*.test.mjs",
-    "migrate:projects": "node scripts/migrate-projects.mjs"
-  },
-  "dependencies": {
-    "sharp": "^0.34.0"
+    "test": "node --test tests/*.test.js"
   },
   "engines": {
     "node": ">=20"
